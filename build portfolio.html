@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal portfolio showcasing projects, skills and contact info." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    /* ----------------------
+       Simple, clean responsive portfolio
+       Replace colors, fonts and content as needed
+       ----------------------*/
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1200px;
+      --radius:14px;
+      --ease:cubic-bezier(.2,.9,.3,1);
+      --pref: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue";
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--pref);
+      background:linear-gradient(180deg,#061024 0%, #071226 50%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    header{position:sticky;top:12px;z-index:40;padding:10px}
+    .navwrap{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px}
+    .logo{font-weight:700;letter-spacing:0.4px}
+    nav{display:flex;gap:18px;align-items:center}
+    a.navlink{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all .25s var(--ease);font-weight:600}
+    a.navlink:hover{color:#fff;background:var(--glass);transform:translateY(-2px)}
+
+    /* responsive nav */
+    .hamburger{display:none;background:none;border:0;color:var(--muted)}
+    .nav-mobile{display:none}
+
+    main{max-width:var(--maxw);margin:30px auto;padding:24px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+    .hi{color:var(--accent);font-weight:700}
+    h1{font-size:clamp(28px,4vw,44px);margin:6px 0}
+    p.lead{color:var(--muted);margin:12px 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),#5b21b6);padding:10px 14px;border-radius:12px;color:white;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(124,58,237,0.16);transition:transform .18s var(--ease)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .btn:hover{transform:translateY(-4px)}
+
+    /* skills */
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .skill{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);font-weight:600;color:var(--muted)}
+
+    /* projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+    .project:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .project h3{margin:6px 0}
+    .project p{color:var(--muted);font-size:14px}
+
+    /* footer/contact */
+    footer{margin-top:36px;padding:22px 0;color:var(--muted);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .contact-card{padding:18px;border-radius:12px;background:var(--card);}
+
+    /* reveal animation */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .navwrap{padding:6px}
+      .hamburger{display:block}
+      nav{gap:10px}
+      .nav-mobile{display:none;position:absolute;right:16px;top:66px;background:var(--card);padding:12px;border-radius:10px;box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    }
+    @media (max-width:560px){
+      .projects-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .hero{gap:16px}
+    }
+
+    /* tiny helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700}
+    .small{font-size:13px}
+
+    /* scroll to top */
+    #topBtn{position:fixed;right:18px;bottom:18px;padding:10px 12px;border-radius:12px;border:0;background:var(--accent);color:white;display:none;box-shadow:0 12px 30px rgba(20,8,40,0.4)}
+
+    /* subtle image placeholder */
+    .profile{width:100%;height:100%;max-height:420px;border-radius:12px;background:linear-gradient(180deg,#132033,#0b1b2a);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    /* resume badge */
+    .resume-badge{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navwrap">
+      <div class="logo">YourName<span class="muted">.dev</span></div>
+      <nav aria-label="Main navigation">
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#projects">Projects</a>
+        <a class="navlink" href="#skills">Skills</a>
+        <a class="navlink" href="#contact">Contact</a>
+        <button class="hamburger" id="hamb">☰</button>
+      </nav>
+    </div>
+    <div id="mobileMenu" class="nav-mobile card" style="display:none">
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#projects">Projects</a>
+      <a class="navlink" href="#skills">Skills</a>
+      <a class="navlink" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card reveal" id="heroCard">
+        <div class="hi">Hi — I'm</div>
+        <h1>Jane Doe<br/><span class="muted">Frontend engineer & UI designer</span></h1>
+        <p class="lead">I build fast, accessible and beautiful interfaces. I care about design systems, performance and clear UX. Currently open for freelance and full-time roles.</p>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">Accessibility</span>
+        </div>
+        <div style="margin-top:18px;" class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn secondary" href="resume.pdf" download>Download Resume</a>
+        </div>
+      </div>
+
+      <aside class="card profile reveal" id="profileCard">
+        <div style="text-align:center;padding:28px">
+          <div style="font-size:20px;font-weight:800">Profile</div>
+          <div class="muted small" style="margin-top:6px">Available for hire — open to remote</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="margin-top:28px">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project reveal">
+          <h3>Project One <span class="pill small">React</span></h3>
+          <p>Interactive dashboard with charts, filters and live data. Built with React + Recharts and optimized for performance.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="small navlink" href="#">Live</a>
+            <a class="small navlink" href="#">Code</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <h3>Project Two <span class="pill small">HTML/CSS</span></h3>
+          <p>Marketing landing page with accessible forms, lightweight animations and A/B tested hero section.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="small navlink" href="#">Live</a>
+            <a class="small navlink" href="#">Case study</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <h3>Project Three <span class="pill small">Node</span></h3>
+          <p>Small multi-tenant API service with JWT authentication, rate-limiting and CI pipelines.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="small navlink" href="#">Docs</a>
+            <a class="small navlink" href="#">Code</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS / EXPERIENCE -->
+    <section id="skills" style="margin-top:28px">
+      <h2>Skills & Experience</h2>
+      <div class="card reveal" style="margin-top:12px;padding:18px">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <div style="flex:1">
+            <h3 class="small">Skills</h3>
+            <div class="skills" aria-hidden="true">
+              <span class="skill">TypeScript</span>
+              <span class="skill">React</span>
+              <span class="skill">Next.js</span>
+              <span class="skill">GraphQL</span>
+              <span class="skill">Tailwind</span>
+            </div>
+          </div>
+
+          <div style="width:240px">
+            <h3 class="small">Experience</h3>
+            <div class="muted small">3+ years building web apps and design systems at startups and agencies.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>Get in touch</h3>
+          <p class="muted">I’m available for freelance & full-time opportunities — let’s talk about your project.</p>
+          <p style="margin-top:10px"><a class="btn" href="mailto:hello@youremail.com">Email me</a></p>
+        </div>
+        <div class="contact-card reveal">
+          <h3>Follow</h3>
+          <p class="muted">Find my work on GitHub and LinkedIn.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="navlink" href="#">GitHub</a>
+            <a class="navlink" href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+        <div class="muted">© <span id="year"></span> Your Name — Built with ❤️</div>
+        <div class="muted small">Made with HTML, CSS & vanilla JS</div>
+      </div>
+    </footer>
+
+    <button id="topBtn">↑</button>
+  </main>
+
+  <script>
+    // small DOM utilities
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const hamb = document.getElementById('hamb');
+    const mobile = document.getElementById('mobileMenu');
+    hamb.addEventListener('click', ()=>{
+      mobile.style.display = mobile.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // reveal on scroll using IntersectionObserver
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+        }
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+
+    // close mobile menu when clicking a link
+    document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click', ()=> mobile.style.display='none'));
+
+    // scroll-to-top visibility
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 400) topBtn.style.display = 'block'; else topBtn.style.display = 'none';
+    });
+    topBtn.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Smooth anchor link behavior for older browsers (enhancement)
+    document.querySelectorAll('a.navlink[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // tiny accessibility: focus outlines when keyboard users navigate
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        document.body.classList.add('show-focus');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+
+  </script>
+
+ 
+  -->
+</body>
+</html>

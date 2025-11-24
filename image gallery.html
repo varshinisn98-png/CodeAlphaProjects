@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+
+    h1 { text-align: center; margin-bottom: 20px; }
+
+    /* CATEGORY FILTERS */
+    .filters { text-align: center; margin-bottom: 20px; }
+    .filters button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      background: #333;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+      border-radius: 4px;
+    }
+    .filters button:hover { background: #555; }
+
+    /* GALLERY GRID */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      filter: brightness(0.8);
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 6px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    /* LIGHTBOX BUTTONS */
+    .controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+    .btn {
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      padding: 20px;
+      user-select: none;
+      transition: opacity 0.3s;
+    }
+    .btn:hover { opacity: 0.6; }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Gallery</h1>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="filters">
+    <button data-filter="all">All</button>
+    <button data-filter="nature">Nature</button>
+    <button data-filter="city">City</button>
+    <button data-filter="people">People</button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery">
+    <img src="https://picsum.photos/id/1016/400/300" data-category="nature" />
+    <img src="https://picsum.photos/id/1003/400/300" data-category="nature" />
+    <img src="https://picsum.photos/id/1011/400/300" data-category="city" />
+    <img src="https://picsum.photos/id/1025/400/300" data-category="people" />
+    <img src="https://picsum.photos/id/1035/400/300" data-category="city" />
+    <img src="https://picsum.photos/id/1044/400/300" data-category="people" />
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox">
+    <span class="close-btn">&times;</span>
+    <div class="controls">
+      <span class="btn prev">&#10094;</span>
+      <span class="btn next">&#10095;</span>
+    </div>
+    <img class="lightbox-img" src="" />
+  </div>
+
+<script>
+  const galleryImages = document.querySelectorAll('.gallery img');
+  const lightbox = document.querySelector('.lightbox');
+  const lightboxImg = document.querySelector('.lightbox-img');
+  const closeBtn = document.querySelector('.close-btn');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  const filterBtns = document.querySelectorAll('.filters button');
+
+  let currentIndex = 0;
+
+  // Open lightbox
+  galleryImages.forEach((img, index) => {
+    img.addEventListener('click', () => {
+      lightbox.classList.add('active');
+      lightboxImg.src = img.src;
+      currentIndex = index;
+    });
+  });
+
+  // Close lightbox
+  closeBtn.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+
+  // Navigation
+  function showImage(index) {
+    if (index < 0) index = galleryImages.length - 1;
+    if (index >= galleryImages.length) index = 0;
+    currentIndex = index;
+    lightboxImg.src = galleryImages[currentIndex].src;
+  }
+
+  prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+  nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+
+  // FILTERS
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      galleryImages.forEach(img => {
+        const category = img.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
